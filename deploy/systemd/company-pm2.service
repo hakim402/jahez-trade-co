@@ -1,0 +1,23 @@
+[Unit]
+Description=Jahez website process manager
+Requires=company-databases.service
+After=company-databases.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=forking
+Environment=PATH=%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PM2_HOME=%h/.pm2
+WorkingDirectory=%h/apps/jahez-trade-co
+PIDFile=%h/.pm2/pm2.pid
+ExecStart=/usr/bin/pm2 start %h/apps/jahez-trade-co/ecosystem.config.js --env production
+ExecReload=/usr/bin/pm2 reload %h/apps/jahez-trade-co/ecosystem.config.js --env production
+ExecStop=/usr/bin/pm2 kill
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=90
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=default.target

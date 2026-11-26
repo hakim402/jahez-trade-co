@@ -44,4 +44,4 @@ next-env.d.ts
 /.clerk/
 
 /lib/generated/prisma
-ecosystem.config.js
+# ecosystem.config.js contains only public runtime configuration.

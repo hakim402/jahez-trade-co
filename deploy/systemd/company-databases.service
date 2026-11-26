@@ -1,0 +1,18 @@
+[Unit]
+Description=jahez private legacy PostgreSQL
+Requires=docker.service
+After=docker.service
+StartLimitIntervalSec=0
+[Service]
+Type=oneshot
+Restart=on-failure
+RestartSec=10
+RemainAfterExit=yes
+Environment=DOCKER_HOST=unix:///run/user/%U/docker.sock
+ExecStart=/usr/bin/docker compose -f %h/services/databases/compose.json up -d --wait --wait-timeout 90
+ExecStop=/usr/bin/docker compose -f %h/services/databases/compose.json stop --timeout 60
+TimeoutStartSec=120
+TimeoutStopSec=90
+UMask=0077
+[Install]
+WantedBy=default.target
